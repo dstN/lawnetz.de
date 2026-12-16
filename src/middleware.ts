@@ -14,6 +14,15 @@ export const onRequest = defineMiddleware(async ({ request, redirect }, next) =>
   let path = url.pathname;
   let shouldRedirect = false;
 
+  // A path that starts with more than one slash, or with a backslash (raw or
+  // percent-encoded), is read by browsers as "//host", so redirecting to it
+  // would send the visitor to another site. Collapse the run to a single slash.
+  const safePath = path.replace(/^(?:\/|\\|%5c|%2f)+/i, '/');
+  if (safePath !== path) {
+    path = safePath;
+    shouldRedirect = true;
+  }
+
   // Strip .html extension
   if (path.endsWith('.html')) {
     path = path.replace(/\.html$/, '');
