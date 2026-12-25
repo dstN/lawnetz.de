@@ -6,6 +6,10 @@ Wie eine Version entsteht, steht im README unter „Versionierung und Releases�
 
 ## [Unreleased]
 
+### Geändert
+
+- Datenschutzerklärung auf Deutsch und Englisch: Das Kontaktskript zählt Anfragen je IP-Adresse und speichert dafür Zeitpunkte unter einer Prüfsumme der Adresse. Bisher stand dort, es speichere nichts.
+
 ## [1.1.2] – 2026-11-23
 
 ### Geändert
